@@ -36,14 +36,14 @@ private:
 
 template <typename T>
 DynamicList<T>::~DynamicList() {
-    // TODO
+    clear();
 }
 
 template <typename T>
 void DynamicList<T>::pushBack(const T& value) {
     Item* newItem = new Item{value, nullptr};
     if (head_ == nullptr){
-        head_ = newItem
+        head_ = newItem;
         tail_ = newItem;
     }
     else{
@@ -70,7 +70,14 @@ typename DynamicList<T>::Item* DynamicList<T>::head() const {
 
 template <typename T>
 void DynamicList<T>::clear() {
-    // TODO
+    while (head_ != nullptr) {
+        Item* temp = head_;
+        head_ = head_->next;
+        delete temp;
+    }
+
+    tail_ = nullptr;
+    size_ = 0;
 }
 
 #endif
