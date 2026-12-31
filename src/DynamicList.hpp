@@ -40,26 +40,32 @@ DynamicList<T>::~DynamicList() {
 }
 
 template <typename T>
-void DynamicList<T>::pushBack(const T& /*value*/) {
-    // TODO
+void DynamicList<T>::pushBack(const T& value) {
+    Item* newItem = new Item{value, nullptr};
+    if (head_ == nullptr){
+        head_ = newItem
+        tail_ = newItem;
+    }
+    else{
+        tail_ ->next = newItem;
+        tail_ = newItem;
+    }
+    size_++;
 }
 
 template <typename T>
 int DynamicList<T>::size() const {
-    // TODO
-    return 0;
+    return size_;
 }
 
 template <typename T>
 bool DynamicList<T>::isEmpty() const {
-    // TODO
-    return true;
+    return size_ == 0;
 }
 
 template <typename T>
 typename DynamicList<T>::Item* DynamicList<T>::head() const {
-    // TODO
-    return nullptr;
+    return head_;
 }
 
 template <typename T>
