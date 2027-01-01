@@ -11,7 +11,7 @@ public:
     bool updateEdge(int a, int b, int cost);
     bool closeEdge(int a, int b);
     bool openEdge(int a, int b);
-    // TODO: declare removeEdge.
+    bool removeEdge(int a, int b);
 
     bool hasNode(int number) const;
 
@@ -25,7 +25,7 @@ private:
     HashTable nodes_;
     Node* start_ = nullptr;
 
-    double alpha_ = 1.0;     // 1.0 = fair mode
+    double alpha_ = 1.0;
     int graphVersion_ = 0;
 
     static constexpr double kScoreTolerance = 1e-9;
@@ -33,7 +33,9 @@ private:
     void dfs(Node* node);
     void invalidateDijkstraCache();
 
-// TODO: private helpers (visited reset, distance computation).
+    Edge* findEdge(Node* from, int to) const;
+
+    // TODO: private helpers (visited reset, distance computation).
 };
 
 #endif

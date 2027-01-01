@@ -17,10 +17,11 @@ public:
     Node* find(int number) const;
 
 private:
-    int hash(int number) const;
+    static constexpr int TABLE_SIZE = 1009;
 
-    // TODO: storage and collision handling.
-    // Raw arrays are allowed here; STL containers are not.
+    DynamicList<Node*> buckets_[TABLE_SIZE];
+
+    int hash(int number) const;
 };
 
 #endif
